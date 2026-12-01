@@ -1,0 +1,103 @@
+{
+  "spreadsheets": [
+    {
+      "name": "Sales EU",
+      "spreadsheet_id": "1DemoSalesEU_aBcDeFgHiJkLmNoPqRsTuVwXyZ01",
+      "active": true,
+      "tabs": [
+        {
+          "name": "Orders",
+          "header_row": 1,
+          "mappings": [
+            {
+              "table": "sales",
+              "mode": "upsert",
+              "prune_missing": true,
+              "columns": [
+                {
+                  "from": "Date",
+                  "to": "date",
+                  "type": "date",
+                  "date_format": "d.m.Y",
+                  "key": true
+                },
+                {
+                  "from": "Product Name",
+                  "to": "name",
+                  "type": "string",
+                  "key": true
+                },
+                {
+                  "from": "Price",
+                  "to": "product_price",
+                  "type": "decimal"
+                },
+                {
+                  "from": "Amount",
+                  "to": "amount",
+                  "type": "integer"
+                }
+              ]
+            },
+            {
+              "table": "products",
+              "mode": "upsert",
+              "columns": {
+                "Product Name": {
+                  "to": "name",
+                  "key": true
+                },
+                "Category": "category",
+                "Price": {
+                  "to": "list_price",
+                  "type": "decimal"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Sales US",
+      "spreadsheet_id": "1DemoSalesUS_aBcDeFgHiJkLmNoPqRsTuVwXyZ02",
+      "active": true,
+      "tabs": [
+        {
+          "name": "Daily sales",
+          "header_row": 1,
+          "mappings": [
+            {
+              "table": "sales",
+              "mode": "upsert",
+              "columns": [
+                {
+                  "from": "DATE",
+                  "to": "date",
+                  "type": "date",
+                  "key": true
+                },
+                {
+                  "from": "product_name",
+                  "to": "name",
+                  "type": "string",
+                  "key": true
+                },
+                {
+                  "from": "price ($)",
+                  "to": "product_price",
+                  "type": "decimal"
+                },
+                {
+                  "from": "Amount",
+                  "to": "amount",
+                  "type": "integer"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
